@@ -11,6 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Unzip project
+        run: |
+          for z in *.zip; do
+            if [ -f "$z" ]; then unzip -oq "$z"; fi
+          done
+
       - name: Find project folder
         id: proj
         run: |
