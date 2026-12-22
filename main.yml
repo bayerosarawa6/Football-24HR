@@ -53,6 +53,10 @@ jobs:
         working-directory: ${{ steps.proj.outputs.dir }}
         run: flutter pub get
 
+      - name: Create app icons
+        working-directory: ${{ steps.proj.outputs.dir }}
+        run: dart run flutter_launcher_icons
+
       - name: Build release APK
         working-directory: ${{ steps.proj.outputs.dir }}
         run: flutter build apk --release --dart-define=FOOTBALL_API_KEY=${{ secrets.FOOTBALL_API_KEY }}
